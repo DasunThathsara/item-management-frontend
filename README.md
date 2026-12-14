@@ -1,5 +1,7 @@
 # Home inventory frontend
 
+The Expo React Native app is in [mobile/](mobile/README.md). Run its commands from that folder; the web app commands below remain independent.
+
 Standalone React + TypeScript + Vite application. Push this folder as your frontend repository.
 
 ## Development
@@ -8,11 +10,11 @@ Standalone React + TypeScript + Vite application. Push this folder as your front
 2. `npm run dev`
 3. Open http://localhost:5173.
 
-By default, Vite proxies `/api` to http://localhost:4000. Start the backend separately.
+By default, the web app connects to `https://item-management-backend.vercel.app/api`. To use a local backend instead, set `VITE_API_URL` to `http://localhost:4000/api`.
 
 ## Deploy
 
-Set `VITE_API_URL` to your deployed backend URL including `/api`, for example `https://your-api.example.com/api`. This public setting is embedded at build time and must be configured before running `npm run build`.
+To use a different backend, set `VITE_API_URL` to its URL including `/api`, for example `https://your-api.example.com/api`. This public setting is embedded at build time and must be configured before running `npm run build`.
 
 Use build command `npm ci && npm run build` and publish directory `dist`. Any static host can serve this app. `npm run preview` previews the build locally.
 

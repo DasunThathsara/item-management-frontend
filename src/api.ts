@@ -1,4 +1,4 @@
-const base = (import.meta.env?.VITE_API_URL || '/api').replace(/\/$/, '');
+const base = (import.meta.env?.VITE_API_URL || 'https://item-management-backend.vercel.app/api').replace(/\/$/, '');
 const tokenKey = 'home-inventory-session';
 export type Tokens = { accessToken: string; refreshToken: string };
 let generation = 0;
