@@ -3,17 +3,13 @@ import { createRoot } from 'react-dom/client';
 import { Package, LayoutDashboard, Boxes, Tags, Plus, Search, X, Pencil, Trash2, Download } from 'lucide-react';
 import './styles.css';
 import './home.css';
+import { api } from './api';
+import { Auth } from './Auth';
 
 type Item = { _id: string; name: string; quantity: number; category: string };
 type Category = { _id: string; name: string };
 type Draft = Omit<Item, '_id'>;
 type Modal = 'item' | 'category' | 'deleteItem' | 'deleteCategory' | null;
-const base = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
-async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
-  const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  if (!res.ok) { const data = await res.json().catch(() => ({ message: 'Unable to reach the server.' })); throw new Error(data.message); }
-  return res.status === 204 ? undefined as T : res.json();
-}
 function App() {
   const [items, setItems] = useState<Item[]>([]), [categories, setCategories] = useState<Category[]>([]);
   const [page, setPage] = useState('Overview'), [search, setSearch] = useState(''), [filter, setFilter] = useState('');
@@ -92,4 +88,4 @@ function App() {
   </section></div>}
   </div>;
 }
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><Auth><App /></Auth></React.StrictMode>);
