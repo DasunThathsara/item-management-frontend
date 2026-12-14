@@ -1,6 +1,6 @@
 # Home inventory frontend
 
-The Expo React Native app is in [mobile/](mobile/README.md). Run its commands from that folder; the web app commands below remain independent.
+The Expo React Native app is maintained separately in the `mobile` repository/folder. This folder contains only the web frontend.
 
 Standalone React + TypeScript + Vite application. Push this folder as your frontend repository.
 
